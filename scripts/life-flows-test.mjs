@@ -122,6 +122,7 @@ try {
     const rent = page.getByRole('button', { name: 'Edit Audit rent', exact: true }).locator('..')
     await rent.getByRole('button', { name: 'Paid', exact: true }).click({ clickCount: 2 })
     await waitRows('recurring', (rows) => rows.some((row) => row.name === 'Audit rent' && row.next_at.startsWith('2030-02-28')))
+    await waitRows('transactions', (rows) => rows.filter((row) => row.note === 'Audit rent').length === 1 && rows.some((row) => row.note === 'Audit rent' && row.amount === 1300.5))
     assert.equal((await rows('transactions')).filter((row) => row.note === 'Audit rent').length, 1)
     assert.equal((await rows('transactions')).find((row) => row.note === 'Audit rent').amount, 1300.5)
     const calendar = await page.evaluate(async () => {
@@ -395,3 +396,4 @@ try {
   await browser.close()
 }
 if (results.some((result) => result.startsWith('FAIL')) || errors.length) process.exitCode = 1
+
