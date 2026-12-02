@@ -2,7 +2,7 @@ import { chromium } from 'playwright'
 import { mkdir } from 'node:fs/promises'
 await mkdir('shots', { recursive: true })
 let failed = false
-const BASE = 'http://localhost:4173'
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173'
 
 const ROUTES = [
   ['', 'today'], ['#/timetable', 'timetable'], ['#/attendance', 'attendance'],
@@ -18,6 +18,7 @@ const b = await chromium.launch({
 
 for (const width of [360, 390]) {
   const c = await b.newContext({
+    serviceWorkers: 'block',
     viewport: { width, height: 800 },
     deviceScaleFactor: 2,
     isMobile: true,
@@ -25,6 +26,12 @@ for (const width of [360, 390]) {
     userAgent:
       'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Mobile Safari/537.36',
   })
+  // Layout checks use a synthetic health response, never a deployed AI server.
+  await c.route('**/api/health', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ aiConfigured: false }),
+  }))
   const p = await c.newPage()
   const errors = []
   p.on('pageerror', (e) => errors.push(`${e.message}`))
