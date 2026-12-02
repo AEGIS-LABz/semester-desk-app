@@ -36,11 +36,10 @@ const patchRow = (table, id, changes) => page.evaluate(async ({ table, id, chang
   await patch(table, id, changes)
 }, { table, id, changes })
 const dialog = () => page.getByRole('dialog')
-const readyDialog = () => page.waitForFunction(() => {
-  const modal = document.querySelector('[role="dialog"]')
-  const first = modal?.querySelector('input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled])')
-  return first && first === document.activeElement
-})
+const readyDialog = async () => {
+  await dialog().waitFor({ state: 'visible' })
+  await dialog().evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
 const button = (name) => page.getByRole('button', { name, exact: true })
 const waitRow = async (table, predicate) => {
   for (let i = 0; i < 20; i++) {
