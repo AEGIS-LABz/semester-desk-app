@@ -2,7 +2,7 @@
 
 ## Android APK
 
-After a successful **Android APK** workflow, the newest debug APK is available from [GitHub Releases](https://github.com/playxgaming/semester-desk-app/releases/latest) or the [direct APK download](https://github.com/playxgaming/semester-desk-app/releases/latest/download/semester-desk.apk). A download link becomes usable only after the first successful build publishes its release.
+After a successful **Android APK** workflow, the newest debug APK is available from [GitHub Releases](https://github.com/AEGIS-LABz/semester-desk-app/releases/latest) or the [direct APK download](https://github.com/AEGIS-LABz/semester-desk-app/releases/latest/download/semester-desk.apk). A download link becomes usable only after the first successful build publishes its release.
 
 1. Download `semester-desk.apk` on an Android phone and open it.
 2. Allow installation from the browser or file manager when Android prompts.
@@ -14,7 +14,7 @@ Before replacing an existing installation, export a JSON backup in Settings. Git
 
 ## Install the website
 
-Open the [hosted app](https://playxgaming.github.io/semester-desk-app/) in Chrome or Edge and choose **Install app** from the browser menu when available. On iPhone, use Safari → Share → Add to Home Screen. Load the app online once before using it offline.
+Open the [hosted app](https://aegis-labz.github.io/semester-desk-app/) in Chrome or Edge and choose **Install app** from the browser menu when available. On iPhone, use Safari → Share → Add to Home Screen. Load the app online once before using it offline.
 
 Web reminders are limited to when the app is open. The Android wrapper schedules native reminders after you grant notification permission.
 

@@ -1,8 +1,8 @@
 # Website and Android deployment
 
-- Repository: [playxgaming/semester-desk-app](https://github.com/playxgaming/semester-desk-app)
-- Website: [Semester Desk](https://playxgaming.github.io/semester-desk-app/)
-- Android: [latest release](https://github.com/playxgaming/semester-desk-app/releases/latest), with a [direct APK link](https://github.com/playxgaming/semester-desk-app/releases/latest/download/semester-desk.apk) after the first successful Android build.
+- Repository: [AEGIS-LABz/semester-desk-app](https://github.com/AEGIS-LABz/semester-desk-app)
+- Website: [Semester Desk](https://aegis-labz.github.io/semester-desk-app/)
+- Android: [latest release](https://github.com/AEGIS-LABz/semester-desk-app/releases/latest), with a [direct APK link](https://github.com/AEGIS-LABz/semester-desk-app/releases/latest/download/semester-desk.apk) after the first successful Android build.
 
 ## Website
 
@@ -23,10 +23,10 @@ Set these variables on that server:
 ```dotenv
 GEMINI_API_KEY=your-replacement-key
 GEMINI_MODEL=gemini-flash-latest
-ALLOWED_ORIGINS=https://playxgaming.github.io,https://localhost
+ALLOWED_ORIGINS=https://aegis-labz.github.io,https://localhost
 ```
 
-`https://playxgaming.github.io` is the website's origin; do not include `/semester-desk-app/` in the CORS allowlist. Capacitor Android uses the separate `https://localhost` origin. If using another domain, add that exact origin too. Keep the key in the hosting provider's server environment settings, and revoke the key exposed in the original project before enabling the backend.
+`https://aegis-labz.github.io` is the website's origin; do not include `/semester-desk-app/` in the CORS allowlist. Capacitor Android uses the separate `https://localhost` origin. If using another domain, add that exact origin too. Keep the key in the hosting provider's server environment settings, and revoke the key exposed in the original project before enabling the backend.
 
 Then open repository **Settings → Secrets and variables → Actions → Variables**, and set the repository variable **`VITE_AI_API_URL`** to the backend's HTTPS origin, such as `https://your-backend.example`. This public URL is embedded into website and Android builds. **Never put an API key in a `VITE_` variable.**
 
@@ -41,3 +41,7 @@ The included in-memory rate limit supports a small demo. For unrestricted public
 The **Android APK** workflow publishes a debug-signed demo only after a successful `main` build. The APK is bundled with the frontend; it uses the optional backend solely for AI. Download and installation details, backup advice, and local build commands are in [ANDROID.md](ANDROID.md).
 
 A GitHub Release artifact proves the APK was assembled. Verify installation, launch, and reminders on a physical phone before claiming device testing or Play Store readiness.
+
+## Website data after the account rename
+
+The website now uses `https://aegis-labz.github.io/semester-desk-app/`. Browser storage belongs to an origin, so records from the previous domain do not move automatically. If the old app remains accessible in its original browser profile or installed PWA, export a JSON backup there and import it on the new site. Verify the restored records before clearing the original storage or reinstalling the app.

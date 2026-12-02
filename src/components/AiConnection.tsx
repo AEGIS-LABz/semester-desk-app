@@ -25,7 +25,7 @@ export function AiConnection() {
     <div className="mt-3 flex flex-wrap gap-2">
       <Button variant="primary" disabled={busy} onClick={() => void connect()}>{busy ? 'Checking connection…' : 'Save & test connection'}</Button>
       <Button disabled={busy} onClick={() => { setAiApiBase(''); setAddress(getAiApiBase()); setMessage('Using the default server address.'); setOk(false) }}>Use default</Button>
-      <a className="inline-flex min-h-[44px] items-center px-2 text-[13px] text-accent underline" href="https://github.com/playxgaming/semester-desk-app/blob/main/AI_SETUP.md" target="_blank" rel="noopener noreferrer">AI setup guide</a>
+      <a className="inline-flex min-h-[44px] items-center px-2 text-[13px] text-accent underline" href="https://github.com/AEGIS-LABz/semester-desk-app/blob/main/AI_SETUP.md" target="_blank" rel="noopener noreferrer">AI setup guide</a>
     </div>
     {message && <div role="status"><Note tone={ok ? 'ok' : 'warn'}>{message}</Note></div>}
     <p className="mt-3 text-[12px] text-ink-3">A connection check does not spend model tokens. <Link className="inline-flex min-h-[44px] items-center text-accent underline" to="/tutor">Open AI Tutor</Link> to test an answer.</p>

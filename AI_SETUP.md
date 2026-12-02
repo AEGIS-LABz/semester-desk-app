@@ -24,7 +24,7 @@ Check your project's model availability and quota in AI Studio. Model access and
 
 ## 2. Deploy the included server
 
-Use [Deploy to Render](https://render.com/deploy?repo=https://github.com/playxgaming/semester-desk-app) or create a Render Blueprint connected to `playxgaming/semester-desk-app`. The repository's `render.yaml` supplies Node 22, server commands, health check, model, and allowed origins.
+Use [Deploy to Render](https://render.com/deploy?repo=https://github.com/AEGIS-LABz/semester-desk-app) or create a Render Blueprint connected to `AEGIS-LABz/semester-desk-app`. The repository's `render.yaml` supplies Node 22, server commands, health check, model, and allowed origins.
 
 1. Sign in to Render and connect the GitHub repository.
 2. Review the Blueprint's proposed service and plan before creating it.
@@ -32,7 +32,7 @@ Use [Deploy to Render](https://render.com/deploy?repo=https://github.com/playxga
 4. Deploy, then copy the service's HTTPS address, for example `https://semester-desk-ai-xxxx.onrender.com`.
 5. Open that address followed by `/api/health`. It should return `{"status":"ok","aiConfigured":true}`. This checks configuration, not model quota.
 
-If you prefer another Node host, use root directory `server`, install command `npm ci`, start command `npm start`, and Node 22.9+. Set the variables listed above. Origins contain no path: use `https://playxgaming.github.io`, not `/semester-desk-app/`. Android uses `https://localhost`. Set `TRUST_PROXY_HOPS` to match the host's proxy chain (the Render Blueprint uses 1).
+If you prefer another Node host, use root directory `server`, install command `npm ci`, start command `npm start`, and Node 22.9+. Set the variables listed above. Origins contain no path: use `https://aegis-labz.github.io`, not `/semester-desk-app/`. Android uses `https://localhost`. Set `TRUST_PROXY_HOPS` to match the host's proxy chain (the Render Blueprint uses 1).
 
 ## 3. Connect the app
 

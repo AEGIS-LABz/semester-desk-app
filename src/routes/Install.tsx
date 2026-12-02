@@ -162,7 +162,7 @@ export default function Install() {
           <p className="text-[13.5px] text-ink-2">In Chrome or Edge, use the install icon in the address bar or choose <strong>Install Semester Desk</strong> from the browser menu.</p>
           <p className="mt-3 text-[13.5px] text-ink-2">In Safari on Mac, choose <strong>File → Add to Dock</strong>. If your browser has no install option, you can keep using the app here or open it in Chrome or Edge.</p>
           <a
-            href="https://github.com/playxgaming/semester-desk-app/releases/latest"
+            href="https://github.com/AEGIS-LABz/semester-desk-app/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-[13.5px] font-medium text-accent underline underline-offset-4"

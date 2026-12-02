@@ -1,6 +1,6 @@
 # Semester Desk
 
-[Open the app](https://playxgaming.github.io/semester-desk-app/) · [Install / download](https://playxgaming.github.io/semester-desk-app/#/install) · [Android releases](https://github.com/playxgaming/semester-desk-app/releases/latest)
+[Open the app](https://aegis-labz.github.io/semester-desk-app/) · [Install / download](https://aegis-labz.github.io/semester-desk-app/#/install) · [Android releases](https://github.com/AEGIS-LABz/semester-desk-app/releases/latest)
 
 [Enable AI Tutor and Scanner](AI_SETUP.md): one Gemini key on the backend, plus its public HTTPS address in Settings. Tutor supports saved conversations, follow-up questions, hints, and practice mode.
 

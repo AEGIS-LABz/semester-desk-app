@@ -157,7 +157,7 @@ export default function Tutor() {
       <span className="text-[12px] text-ink-3">Internet required. Only this conversation is sent to your AI server.</span>
     </div>
     {showSetup && <div className="mb-5"><AiConnection /></div>}
-    {connection === 'setup' && !showSetup && <Note tone="warn">Tutor needs a configured Gemini server. <button className="inline-flex min-h-[44px] items-center font-medium text-accent underline" onClick={() => setShowSetup(true)}>Connect your AI server</button> or read the <a className="inline-flex min-h-[44px] items-center text-accent underline" href="https://github.com/playxgaming/semester-desk-app/blob/main/AI_SETUP.md" target="_blank" rel="noopener noreferrer">setup guide</a>. Your planner works without it.</Note>}
+    {connection === 'setup' && !showSetup && <Note tone="warn">Tutor needs a configured Gemini server. <button className="inline-flex min-h-[44px] items-center font-medium text-accent underline" onClick={() => setShowSetup(true)}>Connect your AI server</button> or read the <a className="inline-flex min-h-[44px] items-center text-accent underline" href="https://github.com/AEGIS-LABz/semester-desk-app/blob/main/AI_SETUP.md" target="_blank" rel="noopener noreferrer">setup guide</a>. Your planner works without it.</Note>}
     <Card className="mb-5 p-4">
       <Row>
         <Select label="Subject" value={subject} disabled={loading} onChange={e => setSubject(e.target.value)}>{Object.keys(examples).map(s => <option key={s}>{s}</option>)}</Select>
