@@ -30,6 +30,10 @@ const check = async (name, run) => {
   }
 }
 const dialog = () => page.getByRole('dialog')
+const readyDialog = async () => {
+  await dialog().waitFor({ state: 'visible' })
+  await dialog().evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+}
 const waitRows = async (table, predicate) => {
   await page.waitForFunction(async ({ table, predicate }) => {
     const { db } = await import('/src/db/db.ts')
@@ -88,17 +92,20 @@ try {
 
   await check('Money budgets replace a category limit, edit and delete without duplicate totals', async () => {
     await page.getByRole('button', { name: 'Budget', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Category', { exact: true }).selectOption('Books')
     await dialog().getByLabel(/Monthly limit/).fill('1234.50')
     await dialog().getByRole('button', { name: 'Set budget' }).click()
     await dialog().waitFor({ state: 'hidden' })
     await page.getByRole('button', { name: 'Budget', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Category', { exact: true }).selectOption('Books')
     await dialog().getByLabel(/Monthly limit/).fill('2000')
     await dialog().getByRole('button', { name: 'Set budget' }).click()
     await dialog().waitFor({ state: 'hidden' })
     await waitRows('budgets', (rows) => rows.filter((row) => row.category === 'Books').length === 1 && rows.some((row) => row.category === 'Books' && row.limit_amount === 2000))
     await page.getByRole('button', { name: 'Edit Books budget' }).click()
+    await readyDialog()
     await dialog().getByLabel(/Monthly limit/).fill('2500')
     await dialog().getByRole('button', { name: 'Set budget' }).click()
     await waitRows('budgets', (rows) => rows.some((row) => row.category === 'Books' && row.limit_amount === 2500))
@@ -111,12 +118,14 @@ try {
   await check('Recurring create/date clear/edit/early Paid logs once and advances the calendar', async () => {
     const recurringPanel = page.getByRole('heading', { name: 'Recurring', exact: true }).locator('../..')
     await recurringPanel.getByRole('button', { name: 'Add', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('What', { exact: true }).fill('Audit rent')
     await dialog().getByLabel('Amount (₹)', { exact: true }).fill('1250.50')
     await dialog().getByLabel('Next due', { exact: true }).fill('')
     await dialog().getByLabel('Next due', { exact: true }).fill('2030-01-31')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
     await page.getByRole('button', { name: 'Edit Audit rent', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Amount (₹)', { exact: true }).fill('1300.50')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
     const rent = page.getByRole('button', { name: 'Edit Audit rent', exact: true }).locator('..')
@@ -168,6 +177,7 @@ try {
   await check('Applications create/edit, stages and timeline add/delete/Undo persist', async () => {
     await navigate('applications')
     await page.getByRole('button', { name: 'Add application', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Organisation', { exact: true }).pressSequentially('Audit Labs', { delay: 15 })
     await dialog().getByLabel('Role or programme', { exact: true }).fill('Research intern')
     await dialog().getByLabel('Link', { exact: true }).fill('https://example.com/internship')
@@ -187,6 +197,7 @@ try {
     await page.getByRole('status').getByRole('button', { name: 'Undo' }).click()
     await waitRows('application_events', (rows) => rows.some((row) => row.note === 'Audit interview confirmed'))
     await dialog().getByRole('button', { name: 'Edit', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Stage', { exact: true }).selectOption('interview')
     await dialog().getByLabel('Notes', { exact: true }).fill('Audit notes persisted')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
@@ -201,11 +212,13 @@ try {
   await check('Contacts create/edit/follow-up/Touched and delete work in local time', async () => {
     const contacts = page.getByRole('heading', { name: 'Contacts and follow-ups' }).locator('../..')
     await contacts.getByRole('button', { name: 'Add', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Name', { exact: true }).fill('Audit Mentor')
     await dialog().getByLabel('Email', { exact: true }).fill('mentor@example.com')
     await dialog().getByLabel('Follow up on', { exact: true }).fill('2026-01-01')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
     await page.getByRole('button', { name: 'Audit Mentor', exact: true }).click()
+    await readyDialog()
     assert.equal(await dialog().getByLabel('Follow up on').inputValue(), '2026-01-01')
     await dialog().getByLabel('Context', { exact: true }).fill('Audit context')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
@@ -219,6 +232,7 @@ try {
   await check('Resume item/bullets/version/toggle, DOCX/Markdown/Copy/Print and deletion', async () => {
     await navigate('resume')
     await page.getByRole('button', { name: 'Add item', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Title', { exact: true }).fill('Audit project')
     await dialog().getByLabel('Organisation or stack', { exact: true }).fill('React')
     await dialog().getByPlaceholder('Cut cold-start time from 4s to 900ms by…').fill('Built a reliable student workspace.')
@@ -256,6 +270,7 @@ try {
     await page.getByRole('button', { name: 'Copy', exact: true }).click()
     await page.getByRole('status').filter({ hasText: 'Clipboard access is unavailable' }).waitFor()
     await page.getByRole('button', { name: 'Audit project project · React · 1 bullet', exact: true }).click()
+    await readyDialog()
     await dialog().getByLabel('Title', { exact: true }).fill('Audit project edited')
     await dialog().getByRole('button', { name: 'Save', exact: true }).click()
     await page.getByRole('button', { name: 'Audit project edited project · React · 1 bullet', exact: true }).click()
